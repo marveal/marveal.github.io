@@ -5,7 +5,8 @@ Usage:  python tools/prepare_icon.py "Image/<raw file>.png" img/icons/<name>.png
 Steps: remove faint background-removal noise and stray specks, make the
 illustration fully opaque inside, clean coloured halos on the edges, trim the
 transparent margin, and centre it on a square transparent canvas so every icon
-has the same visual size regardless of how much empty margin the original had.
+has the same visual weight (equal drawing area, wide or tall) and stands on the
+same baseline, regardless of how much empty margin the original had.
 """
 import sys
 
@@ -14,7 +15,9 @@ from PIL import Image
 from scipy import ndimage
 
 CANVAS = 256      # output size in px (shown at ~104 CSS px, so sharp on high-density screens)
-FILL = 0.90       # share of the canvas taken by the longest side of the illustration
+VISUAL = 0.84     # target sqrt(width*height) of the drawing, as a share of the canvas: equal visual weight
+MAX_SIDE = 0.97   # no side may exceed this share of the canvas
+BASE = 8          # px of transparent space under the drawing, so all icons stand on the same baseline
 
 
 def prepare(src, dst):
@@ -39,11 +42,12 @@ def prepare(src, dst):
     ys, xs = np.where(a >= 40)
     out = out.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
 
-    scale = FILL * CANVAS / max(out.size)
+    w, h = out.size
+    scale = min(VISUAL * CANVAS / (w * h) ** 0.5, MAX_SIDE * CANVAS / max(w, h))
     size = (max(1, round(out.size[0] * scale)), max(1, round(out.size[1] * scale)))
     out = out.convert('RGBa').resize(size, Image.LANCZOS).convert('RGBA')
     canvas = Image.new('RGBA', (CANVAS, CANVAS), (0, 0, 0, 0))
-    canvas.paste(out, ((CANVAS - size[0]) // 2, (CANVAS - size[1]) // 2), out)
+    canvas.paste(out, ((CANVAS - size[0]) // 2, CANVAS - BASE - size[1]), out)
     canvas.save(dst, optimize=True)
     print(f'{dst}: drawing {size[0]}x{size[1]} on {CANVAS}x{CANVAS}')
 
