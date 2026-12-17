@@ -426,3 +426,47 @@ p { margin: 0 0 1em; }
   .scenarios__value { font-size: 1.15rem; }
 }
 .findings .icon-grid + .src { margin-top: 20px; }
+
+/* Web-native 100% stacked bar chart (Bavaria policy scenarios).
+   Classes run from least to most intensive management; neighbouring colours are
+   checked for normal and colour-blind separation in both themes. */
+:root {
+  --st-sa: #1f6e3d; --st-ccf: #8cc06a; --st-adapt: #9c7a12; --st-ext: #dcae5c; --st-bau: #cf6a2e; --st-int: #8a3412;
+  --st-on-sa: #ffffff; --st-on-ccf: #161616; --st-on-adapt: #161616; --st-on-ext: #161616; --st-on-bau: #161616; --st-on-int: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --st-sa: #3f9a5e; --st-ccf: #a6d486; --st-adapt: #a9851a; --st-ext: #e6bf73; --st-bau: #e07a3c; --st-int: #a84418;
+    --st-on-sa: #121212; --st-on-int: #ffffff;
+  }
+}
+.stack { margin: 18px 0 6px; max-width: 760px; }
+.findings .stack__title { font: 600 .9rem var(--sans); margin: 0 0 8px; }
+.stack__legend { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font: 400 .82rem var(--sans); color: var(--ink); }
+.stack__legend li { display: flex; align-items: center; gap: 6px; }
+.stack__swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.stack__group { margin-top: 12px; }
+.findings .stack__group-name { font: 600 .85rem var(--sans); color: var(--ink); margin: 0 0 4px; }
+.stack__row { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 10px; margin: 3px 0; }
+.stack__rowlabel { font: 400 .8rem var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
+.stack__bar { display: flex; gap: 2px; height: 24px; border-radius: 4px; overflow: hidden; background: var(--paper); }
+.stack__seg { flex: var(--w) 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; }
+.stack__seg:hover { filter: brightness(1.08); }
+.stack__val { font: 600 .74rem var(--sans); font-variant-numeric: tabular-nums; }
+.stack--sa { background: var(--st-sa); color: var(--st-on-sa); }
+.stack--ccf { background: var(--st-ccf); color: var(--st-on-ccf); }
+.stack--adapt { background: var(--st-adapt); color: var(--st-on-adapt); }
+.stack--ext { background: var(--st-ext); color: var(--st-on-ext); }
+.stack--bau { background: var(--st-bau); color: var(--st-on-bau); }
+.stack--int { background: var(--st-int); color: var(--st-on-int); }
+.stack__table { margin-top: 12px; font: 400 .82rem var(--sans); }
+.stack__table summary { cursor: pointer; color: var(--muted); }
+.stack__scroll { overflow-x: auto; margin-top: 8px; }
+.stack__table table { border-collapse: collapse; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stack__table th, .stack__table td { padding: 4px 10px 4px 0; text-align: left; border-bottom: 1px solid var(--rule); font-weight: 400; }
+.stack__table thead th { font-weight: 600; color: var(--ink); }
+.stack figcaption { margin-top: 10px; font: 400 .84rem/1.55 var(--sans); color: var(--muted); }
+@media (max-width: 600px) {
+  .stack__row { grid-template-columns: 48px minmax(0, 1fr); gap: 6px; }
+  .stack__seg--md .stack__val { display: none; }
+}
