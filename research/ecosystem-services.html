@@ -63,20 +63,20 @@
     <div class="wrap sec-grid">
       <div class="sec-head"><h2>How I work</h2></div>
       <div class="sec-body">
-        <p class="prose">Most of my studies on this topic follow the same chain, from inventory plots to decisions at the scale of a whole country.</p>
+        <p class="prose">Most of my studies on this topic follow the same chain, from forest data to decisions at the scale of a whole country.</p>
         <ol class="flow">
           <li><span class="n">1</span><div>
-            <h3>Inventory data</h3>
-            <p>Permanent plots from the National Forest Inventory describe the forest as it is today, across the whole country.</p>
+            <h3>Forest data</h3>
+            <p>National Forest Inventory plots, forest maps from remote sensing and drone data describe the forest as it is today, from single trees and stands to the whole country.</p>
           </div></li>
           <li><span class="n">2</span><div>
             <h3>Simulation</h3>
-            <p>Each plot is projected about 100 years ahead with a climate-sensitive forest simulator, under several management regimes, such as rotation forestry, continuous cover forestry or set-aside, and under different climate trajectories.</p>
+            <p>We project the forest into the future under several management regimes, such as rotation forestry, continuous cover forestry or set-aside, and under different climate trajectories. Depending on the question and the data, we simulate trees, plots, stands or pixels. I use <a href="https://cran.r-project.org/package=sitree">SiTree</a>, a climate-sensitive single-tree simulator, to grow the trees on National Forest Inventory plots, and PixSim to simulate the forest pixel by pixel across whole landscapes. In the Small4Good project we have also projected forests mapped from drone data.</p>
             <p class="inputs">Inputs: management regimes, climate scenarios</p>
           </div></li>
           <li><span class="n">3</span><div>
             <h3>Indicators</h3>
-            <p>For every plot and regime we calculate indicators of ecosystem services and biodiversity: harvest volume and net value, bioenergy, carbon in living biomass and in wood products, and structural biodiversity indicators such as ecological hotspot areas.</p>
+            <p>For every simulated unit and regime we calculate indicators of ecosystem services and biodiversity: harvest volume and net value, bioenergy, carbon in living biomass and in wood products, and structural biodiversity indicators such as ecological hotspot areas.</p>
           </div></li>
           <li><span class="n">4</span><div>
             <h3>Multi-objective optimization</h3>
