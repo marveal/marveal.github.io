@@ -425,3 +425,4 @@ p { margin: 0 0 1em; }
   }
   .scenarios__value { font-size: 1.15rem; }
 }
+.findings .icon-grid + .src { margin-top: 20px; }
