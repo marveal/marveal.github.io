@@ -390,3 +390,4 @@ p { margin: 0 0 1em; }
 .paper-fig { margin: 16px 0 4px; max-width: 760px; }
 .paper-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); background: #fff; }
 .paper-fig figcaption { margin-top: 8px; font: 400 .84rem/1.55 var(--sans); color: var(--muted); }
+.paper-fig--small { max-width: 700px; }
