@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ecosystem services and multifunctionality · Marta Vergarechea</title>
+  <meta name="description" content="How Marta Vergarechea studies trade-offs between timber, carbon and biodiversity in forests, using forest simulation and multi-objective optimization.">
+  <meta name="author" content="Marta Vergarechea">
+
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/spectral-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="canonical" href="https://marveal.github.io/research/ecosystem-services.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ecosystem services and multifunctionality · Marta Vergarechea">
+  <meta property="og:image" content="https://marveal.github.io/img/og-image.jpg">
+</head>
+<body>
+
+<header class="topbar solid" id="topbar">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="logo" href="../"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true"><path d="M38.51 20.00 L38.27 22.40 L37.70 24.74 L36.85 26.98 L35.72 29.08 L34.36 31.02 L32.77 32.77 L30.97 34.30 L29.00 35.59 L26.87 36.59 L24.63 37.29 L22.33 37.67 L20.00 37.71 L17.71 37.42 L15.49 36.84 L13.38 35.97 L11.42 34.86 L9.61 33.54 L7.96 32.04 L6.49 30.37 L5.20 28.54 L4.12 26.58 L3.28 24.48 L2.72 22.28 L2.46 20.00 L2.54 17.70 L2.98 15.44 L3.78 13.28 L4.90 11.28 L6.31 9.50 L7.96 7.96 L9.79 6.69 L11.73 5.67 L13.74 4.89 L15.80 4.32 L17.89 3.95 L20.00 3.76 L22.14 3.75 L24.30 3.94 L26.47 4.37 L28.62 5.06 L30.70 6.05 L32.65 7.35 L34.41 8.94 L35.91 10.82 L37.09 12.92 L37.93 15.20 L38.40 17.58Z" stroke-width="2.2"/><path d="M33.70 19.79 L33.52 21.60 L33.10 23.36 L32.45 25.05 L31.60 26.63 L30.57 28.10 L29.37 29.42 L28.02 30.57 L26.53 31.54 L24.93 32.30 L23.24 32.83 L21.50 33.11 L19.74 33.14 L18.01 32.93 L16.34 32.48 L14.75 31.83 L13.27 31.00 L11.90 30.00 L10.66 28.87 L9.55 27.61 L8.58 26.23 L7.77 24.75 L7.13 23.16 L6.70 21.50 L6.51 19.79 L6.57 18.05 L6.91 16.35 L7.50 14.72 L8.35 13.21 L9.42 11.86 L10.66 10.71 L12.04 9.74 L13.50 8.98 L15.02 8.39 L16.57 7.96 L18.15 7.68 L19.74 7.53 L21.36 7.53 L22.99 7.67 L24.63 8.00 L26.25 8.52 L27.81 9.26 L29.29 10.24 L30.61 11.45 L31.74 12.86 L32.63 14.45 L33.26 16.16 L33.62 17.96Z" stroke-width="1.3"/><path d="M29.68 19.61 L29.55 20.92 L29.24 22.21 L28.77 23.43 L28.15 24.59 L27.40 25.65 L26.53 26.61 L25.55 27.45 L24.46 28.16 L23.30 28.71 L22.07 29.09 L20.80 29.30 L19.53 29.32 L18.27 29.16 L17.05 28.84 L15.90 28.37 L14.82 27.76 L13.83 27.03 L12.92 26.21 L12.11 25.29 L11.41 24.29 L10.82 23.21 L10.36 22.06 L10.04 20.85 L9.90 19.61 L9.95 18.34 L10.19 17.10 L10.63 15.92 L11.24 14.82 L12.02 13.84 L12.92 13.00 L13.92 12.30 L14.99 11.74 L16.09 11.32 L17.22 11.01 L18.37 10.80 L19.53 10.69 L20.70 10.69 L21.89 10.80 L23.08 11.03 L24.26 11.41 L25.40 11.95 L26.47 12.66 L27.43 13.54 L28.25 14.57 L28.90 15.72 L29.36 16.97 L29.62 18.28Z" stroke-width="1.3"/><path d="M25.88 19.43 L25.79 20.29 L25.59 21.12 L25.29 21.91 L24.89 22.65 L24.41 23.34 L23.85 23.96 L23.21 24.50 L22.51 24.96 L21.76 25.31 L20.96 25.56 L20.15 25.69 L19.32 25.71 L18.51 25.61 L17.72 25.40 L16.98 25.09 L16.28 24.70 L15.64 24.23 L15.06 23.70 L14.53 23.11 L14.08 22.46 L13.70 21.76 L13.40 21.02 L13.20 20.24 L13.11 19.43 L13.14 18.62 L13.29 17.82 L13.57 17.05 L13.97 16.35 L14.47 15.71 L15.06 15.17 L15.70 14.72 L16.39 14.36 L17.10 14.08 L17.83 13.88 L18.57 13.75 L19.32 13.68 L20.08 13.68 L20.85 13.75 L21.62 13.90 L22.38 14.14 L23.11 14.49 L23.80 14.95 L24.43 15.52 L24.96 16.18 L25.38 16.93 L25.67 17.73 L25.84 18.58Z" stroke-width="1.3"/><path d="M22.53 19.29 L22.48 19.72 L22.38 20.15 L22.22 20.56 L22.02 20.95 L21.77 21.30 L21.48 21.62 L21.15 21.90 L20.79 22.14 L20.40 22.32 L19.99 22.45 L19.57 22.52 L19.14 22.52 L18.72 22.47 L18.32 22.36 L17.93 22.21 L17.57 22.00 L17.24 21.76 L16.94 21.49 L16.67 21.18 L16.44 20.85 L16.24 20.49 L16.09 20.10 L15.98 19.70 L15.93 19.29 L15.95 18.86 L16.03 18.45 L16.18 18.06 L16.38 17.69 L16.64 17.36 L16.94 17.08 L17.27 16.85 L17.63 16.66 L18.00 16.52 L18.37 16.42 L18.76 16.35 L19.14 16.31 L19.53 16.31 L19.93 16.35 L20.33 16.43 L20.72 16.55 L21.10 16.73 L21.46 16.97 L21.78 17.26 L22.05 17.61 L22.27 17.99 L22.42 18.41 L22.51 18.84Z" stroke-width="1.3"/></svg><span>Marta Vergarechea</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li><a href="../#about">About</a></li>
+      <li><a href="../#research">Research</a></li>
+      <li><a href="../#projects">Projects</a></li>
+      <li><a href="../#publications">Publications</a></li>
+      <li><a href="../#experience">Experience</a></li>
+      <li><a href="../#talks">Talks</a></li>
+      <li><a href="../#outside">Outside work</a></li>
+      <li><a href="../#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+  <header class="page-head">
+    <div class="wrap sec-grid">
+      <div class="sec-head"><a class="crumb" href="../#research">← Research</a></div>
+      <div class="sec-body">
+        <h1>Ecosystem services and multifunctionality</h1>
+        <p class="standfirst">How can the same forests provide timber, carbon storage and biodiversity?</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ THE QUESTION ============ -->
+  <section class="sec" id="question">
+    <div class="wrap sec-grid">
+      <div class="sec-head"><h2>The question</h2></div>
+      <div class="sec-body prose">
+        <p>Forests are asked to do many things at once. Bioeconomy and climate strategies count on more wood and biomass to replace fossil materials. Biodiversity strategies ask for more protected and older forest. National forest policies try to keep all of these in balance, together with jobs and recreation. These goals often compete for the same land, and the policies behind them are not always coherent with each other.</p>
+        <p>My work asks three things. How far can a country's forests go in meeting all of these demands at once? Which mix of management regimes across the landscape comes closest? And what does reaching one target cost in terms of the others?</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW I WORK ============ -->
+  <section class="sec" id="approach">
+    <div class="wrap sec-grid">
+      <div class="sec-head"><h2>How I work</h2></div>
+      <div class="sec-body">
+        <p class="prose">Most of my studies on this topic follow the same chain, from inventory plots to decisions at the scale of a whole country.</p>
+        <ol class="flow">
+          <li><span class="n">1</span><div>
+            <h3>Inventory data</h3>
+            <p>Permanent plots from the National Forest Inventory describe the forest as it is today, across the whole country.</p>
+          </div></li>
+          <li><span class="n">2</span><div>
+            <h3>Simulation</h3>
+            <p>Each plot is projected about 100 years ahead with a climate-sensitive forest simulator, under several management regimes, such as rotation forestry, continuous cover forestry or set-aside, and under different climate trajectories.</p>
+            <p class="inputs">Inputs: management regimes, climate scenarios</p>
+          </div></li>
+          <li><span class="n">3</span><div>
+            <h3>Indicators</h3>
+            <p>For every plot and regime we calculate indicators of ecosystem services and biodiversity: harvest volume and net value, bioenergy, carbon in living biomass and in wood products, and structural biodiversity indicators such as ecological hotspot areas.</p>
+          </div></li>
+          <li><span class="n">4</span><div>
+            <h3>Multi-objective optimization</h3>
+            <p>An optimization tool (MultiOptForest) finds the share of each management regime that best meets a set of targets, for example a national wood demand together with biodiversity goals. The result is a set of Pareto-optimal solutions, where no objective can improve without another getting worse.</p>
+            <p class="inputs">Inputs: policy targets, wood demand</p>
+          </div></li>
+          <li><span class="n">5</span><div>
+            <h3>Policy analysis and decision support</h3>
+            <p>Comparing the optimal solutions for different policy scenarios shows where policies agree, where they conflict, and which management portfolio each of them implies.</p>
+          </div></li>
+        </ol>
+
+        <figure class="concept">
+          <svg viewBox="0 0 640 400" role="img" aria-labelledby="pareto-title">
+            <title id="pareto-title">Conceptual trade-off between timber harvest and biodiversity, with the Pareto frontier highlighted</title>
+            <path class="axis" d="M70 30 V340 H610"/>
+            <path class="axis" d="M70 30 l-6 10 M70 30 l6 10 M610 340 l-10 -6 M610 340 l-10 6"/>
+            <text x="610" y="372" text-anchor="end">Timber harvest</text>
+            <text x="0" y="0" transform="translate(40 185) rotate(-90)" text-anchor="middle">Biodiversity</text>
+            <g>
+              <circle class="dot" cx="150" cy="150" r="6"/><circle class="dot" cx="210" cy="200" r="6"/>
+              <circle class="dot" cx="260" cy="130" r="6"/><circle class="dot" cx="300" cy="250" r="6"/>
+              <circle class="dot" cx="340" cy="180" r="6"/><circle class="dot" cx="380" cy="230" r="6"/>
+              <circle class="dot" cx="420" cy="280" r="6"/><circle class="dot" cx="250" cy="290" r="6"/>
+              <circle class="dot" cx="180" cy="250" r="6"/><circle class="dot" cx="460" cy="300" r="6"/>
+              <circle class="dot" cx="330" cy="300" r="6"/><circle class="dot" cx="200" cy="120" r="6"/>
+              <circle class="dot" cx="390" cy="190" r="6"/><circle class="dot" cx="480" cy="240" r="6"/>
+              <circle class="dot" cx="120" cy="180" r="6"/>
+            </g>
+            <path class="front" d="M110 60 Q470 90 560 310"/>
+            <g>
+              <circle class="fdot" cx="110" cy="60" r="7"/><circle class="fdot" cx="179" cy="68" r="7"/>
+              <circle class="fdot" cx="302" cy="95" r="7"/><circle class="fdot" cx="445" cy="164" r="7"/>
+              <circle class="fdot" cx="527" cy="248" r="7"/><circle class="fdot" cx="560" cy="310" r="7"/>
+            </g>
+            <text x="470" y="118">Pareto frontier</text>
+            <text class="note" x="70" y="372">Each dot: one mix of management regimes</text>
+          </svg>
+          <figcaption>Conceptual sketch, not data. Each dot is one possible mix of management regimes across a landscape. The mixes on the frontier are Pareto optimal: neither objective can improve without the other getting worse. Optimization finds the frontier; policy targets decide where on it a country wants to be.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINDINGS ============ -->
+  <section class="sec" id="findings">
+    <div class="wrap sec-grid">
+      <div class="sec-head"><h2>Selected findings</h2></div>
+      <div class="sec-body">
+        <ul class="findings">
+          <li>
+            <h3>Norway can meet growing wood demand, but policies pull management in different directions</h3>
+            <p>All the policy scenarios we tested could supply wood demands of up to 17 million m³ in 2093. What changed was how: the bioeconomy and national forest policy scenarios relied mostly on extensive management regimes, while the biodiversity scenario increased set-aside areas and continuous cover forestry.</p>
+            <figure class="paper-fig">
+              <img src="../img/research/fpe2023-fig4-management-regimes.jpg" alt="Stacked bars showing the share of each management regime in the optimal solution for three Norwegian policy scenarios" width="1400" height="770" loading="lazy">
+              <figcaption>Share of each management regime in the optimal management for the national forest (NFS), biodiversity (BIOS) and bioeconomy (BIES) policy scenarios. BAU: business as usual; SA: set-aside; CCF: continuous cover forestry; see the article for the other regimes. Figure 4 from Vergarechea et al. (2023), <em>Forest Policy and Economics</em>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+            </figure>
+            <p class="src">Vergarechea et al. 2023, <em>Forest Policy and Economics</em> · <a href="https://doi.org/10.1016/j.forpol.2022.102899">DOI</a></p>
+          </li>
+          <li>
+            <h3>EU climate targets clash with national goals for forests</h3>
+            <p>Finland, Sweden and Bavaria could not supply the higher harvests linked to the 1.5 °C target; only Norway had room to increase its harvest. Prioritising those targets conflicted with several national policies and had negative effects on multiple ecosystem services and biodiversity.</p>
+            <figure class="paper-fig">
+              <img src="../img/research/cee2023-fig5-impacts.jpg" alt="Heat maps of gains and losses in wood, bioenergy, biodiversity, water, climate and recreation in Finland, Norway, Sweden and Bavaria" width="1400" height="1045" loading="lazy">
+              <figcaption>Change in forest ecosystem services and biodiversity when the harvest demands of EU climate targets (1.5 °C and NDC scenarios) are prioritised over national policies (NFS: national forest strategy, BDS: biodiversity strategy, BES: bioeconomy strategy). Red is a loss, blue a gain. Figure 5 from Blattert et al. (2023), <em>Communications Earth &amp; Environment</em>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+            </figure>
+            <p class="src">Blattert et al. 2023, <em>Communications Earth &amp; Environment</em> · <a href="https://doi.org/10.1038/s43247-023-00771-z">DOI</a></p>
+          </li>
+          <li>
+            <h3>Multifunctional landscapes need coherent policies</h3>
+            <p>In Bavaria, the national forest and biodiversity strategies were largely coherent and led to landscapes dominated by continuous cover forestry with some set-asides, while the bioeconomy strategy split the landscape between continuous cover and rotation forestry. Providing many ecosystem services at once required coherent policies and a diverse mix of integrative management, intensive use and set-asides.</p>
+            <p class="src">Toraño-Caicoya et al. 2023, <em>Land Use Policy</em> · <a href="https://doi.org/10.1016/j.landusepol.2023.106673">DOI</a></p>
+          </li>
+          <li>
+            <h3>Protecting 30 % of EU land leaves room for harvest, but moves part of it elsewhere</h3>
+            <p>Under the EU Biodiversity Strategy for 2030, the EU could still increase its wood harvest by 21–24 % by 2100, or by 10 % with strict protection of 30 % of its area. Lower EU harvests would be compensated by more harvesting in other regions, mostly in boreal forests.</p>
+            <p class="src">Di Fulvio et al. 2025, <em>Global Environmental Change</em> · <a href="https://doi.org/10.1016/j.gloenvcha.2025.102986">DOI</a></p>
+          </li>
+          <li>
+            <h3>Tree breeding can support multifunctionality</h3>
+            <p>Combining genetically improved regeneration material, selected for both growth and wood quality, with a flexible mix of management regimes increased harvest net value and expanded ecological hotspot and set-aside areas, while still meeting national harvest demand. How the improved material was used within the management portfolio mattered more than the exact level of genetic gain.</p>
+            <p class="src">Vergarechea et al. 2026, <em>Journal of Environmental Management</em> · <a href="https://doi.org/10.1016/j.jenvman.2026.130968">DOI</a></p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOOLS ============ -->
+  <section class="sec" id="tools">
+    <div class="wrap sec-grid">
+      <div class="sec-head"><h2>Tools</h2></div>
+      <div class="sec-body prose">
+        <p><strong>MultiOptForest</strong> is open-source software for building and solving multi-objective forest planning problems. It imports the output of different forest simulators, lets the user set preferences in a graphical interface, and returns Pareto-optimal management plans, from a single property to a whole country.</p>
+        <p><a href="https://doi.org/10.12688/openreseurope.15812.2">Eyvindson et al., Open Research Europe</a> · <a href="https://github.com/maeehart/MultiForestDemonstration">Demonstration code from the MultiForest project</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="sec" id="related-projects">
+    <div class="wrap sec-grid">
+      <div class="sec-head"><h2>Projects</h2></div>
+      <div class="sec-body">
+        <ul class="rows">
+          <li><span class="when">2026–2028</span><div class="what"><strong>REGENEFRISK</strong> · WP1 leader<p>Realized genetic gain in Norwegian forest tree breeding.</p></div></li>
+          <li><span class="when">2024–2028</span><div class="what"><strong>Small4Good</strong><p>Sustainable multifunctional management by small forest owners in support of bioeconomy, biodiversity and climate.</p></div></li>
+          <li><span class="when">2024–2027</span><div class="what"><strong><a href="https://www.nibio.no/en/projects/a-decision-support-system-for-emerging-forest-management-alternatives">Decision support for emerging management alternatives</a></strong><p>A decision support system for emerging forest management alternatives such as continuous cover forestry.</p></div></li>
+          <li><span class="when">2021–2024</span><div class="what"><strong>Assess4EST</strong><p>Trade-offs and potentials to breed and manage forests to meet sustainability goals.</p></div></li>
+          <li><span class="when">2018–2023</span><div class="what"><strong><a href="https://www.nibio.no/en/projects/management-for-multifunctionality-in-european-forests-in-the-era-of-bioeconomy">MultiForest</a></strong><p>Management for multifunctionality in European forests in the era of bioeconomy.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PUBLICATIONS ============ -->
+  <section class="sec" id="related-publications">
+    <div class="wrap sec-grid">
+      <div class="sec-head"><h2>Publications</h2></div>
+      <div class="sec-body">
+        <ul class="rows">
+          <li><span class="when">2026</span><div class="what"><strong>From breeding to landscape: how genetic improvement and forest management shape multifunctionality in Norway</strong><p><b>Vergarechea M</b> et al. <em>Journal of Environmental Management</em> · <a href="https://doi.org/10.1016/j.jenvman.2026.130968">DOI</a></p></div></li>
+          <li><span class="when">2025</span><div class="what"><strong>Impact of the EU biodiversity strategy for 2030 on the EU wood-based bioeconomy</strong><p>Di Fulvio F et al. <em>Global Environmental Change</em> · <a href="https://doi.org/10.1016/j.gloenvcha.2025.102986">DOI</a></p></div></li>
+          <li><span class="when">2025</span><div class="what"><strong>MultiOptForest: An interactive multi-objective optimization tool for forest planning and scenario analysis</strong><p>Eyvindson K et al. <em>Open Research Europe</em> · <a href="https://doi.org/10.12688/openreseurope.15812.2">DOI</a></p></div></li>
+          <li><span class="when">2023</span><div class="what"><strong>Future wood demands and ecosystem services trade-offs: A policy analysis in Norway</strong><p><b>Vergarechea M</b> et al. <em>Forest Policy and Economics</em> · <a href="https://doi.org/10.1016/j.forpol.2022.102899">DOI</a></p></div></li>
+          <li><span class="when">2023</span><div class="what"><strong>What drives forest multifunctionality in central and northern Europe? Exploring the interplay of management, climate, and policies</strong><p>Toraño-Caicoya A, <b>Vergarechea M</b> et al. <em>Ecosystem Services</em> · <a href="https://doi.org/10.1016/j.ecoser.2023.101575">DOI</a></p></div></li>
+          <li><span class="when">2023</span><div class="what"><strong>Climate targets in European timber-producing countries conflict with goals on forest ecosystem services and biodiversity</strong><p>Blattert C et al. <em>Communications Earth &amp; Environment</em> · <a href="https://doi.org/10.1038/s43247-023-00771-z">DOI</a></p></div></li>
+          <li><span class="when">2023</span><div class="what"><strong>Sectoral policies as drivers of forest management and ecosystem services: A case study in Bavaria, Germany</strong><p>Toraño-Caicoya A et al. <em>Land Use Policy</em> · <a href="https://doi.org/10.1016/j.landusepol.2023.106673">DOI</a></p></div></li>
+          <li><span class="when">2022</span><div class="what"><strong>Better forest policies and management for sustainability transformations: How can expectations for forests be met?</strong><p>MultiForest policy brief, JYU Reports · <a href="https://doi.org/10.17011/jyu-83309">DOI</a></p></div></li>
+        </ul>
+        <p class="pager" style="margin-top:40px"><a href="../#research">← All research lines</a><a href="../#publications">Full publication list</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Marta Vergarechea</span>
+    <span>Last updated December 2026</span>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

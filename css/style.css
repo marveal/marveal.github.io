@@ -344,3 +344,49 @@ p { margin: 0 0 1em; }
 /* ---------- Footer ---------- */
 .footer { border-top: 1px solid var(--rule); padding: 24px 0 40px; font: 400 .85rem var(--sans); color: var(--muted); }
 .footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+/* ==========================================================================
+   Research pages (research/*.html)
+   ========================================================================== */
+.page-head { padding: 136px 0 56px; border-bottom: 1px solid var(--rule); }
+.crumb { font: 500 .9rem var(--sans); color: var(--muted); text-decoration: none; }
+.crumb:hover { color: var(--accent); }
+.page-head h1 { font: 500 clamp(2.2rem, 5vw, 3.6rem)/1.08 var(--serif); letter-spacing: -.015em; margin: 0 0 .35em; text-wrap: balance; }
+.page-head .standfirst { margin: 0; max-width: 34em; }
+@media (max-width: 860px) { .page-head { padding: 104px 0 40px; } }
+
+.prose p { max-width: 40em; }
+
+/* Workflow: a real sequence, so the steps are numbered */
+.flow { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: step; border-top: 1px solid var(--rule-strong); }
+.flow li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.flow .n { font: 500 1.6rem/1 var(--serif); color: var(--accent); padding-top: 2px; }
+.flow h3 { font: 600 1.15rem/1.3 var(--serif); margin: 0 0 .3em; }
+.flow p { margin: 0; font-size: 1rem; }
+.flow .inputs { margin-top: 8px; font: 400 .85rem var(--sans); color: var(--muted); }
+
+/* Conceptual figure */
+.concept { margin: 36px 0 0; }
+.concept svg { width: 100%; height: auto; display: block; max-width: 640px; }
+.concept figcaption { margin-top: 10px; font: 400 .88rem/1.55 var(--sans); color: var(--muted); max-width: 46em; }
+.concept .axis { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+.concept .dot { fill: var(--muted); opacity: .45; }
+.concept .front { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+.concept .fdot { fill: var(--accent); }
+.concept text { font-family: var(--sans); font-size: 17px; fill: var(--ink); }
+.concept .note { fill: var(--muted); font-size: 15px; }
+
+/* Findings */
+.findings { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-strong); }
+.findings li { padding: 20px 0 22px; border-bottom: 1px solid var(--rule); }
+.findings h3 { font: 600 1.2rem/1.3 var(--serif); margin: 0 0 .4em; text-wrap: balance; }
+.findings p { margin: 0; font-size: 1rem; max-width: 42em; }
+.findings .src { margin-top: 8px; font: 400 .85rem var(--sans); color: var(--muted); }
+
+.pager { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font: 500 .95rem var(--sans); }
+.more { font: 500 .9rem var(--sans); margin-top: 10px; display: inline-block; }
+
+/* Figures reused from her open-access papers */
+.paper-fig { margin: 16px 0 4px; max-width: 760px; }
+.paper-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); background: #fff; }
+.paper-fig figcaption { margin-top: 8px; font: 400 .84rem/1.55 var(--sans); color: var(--muted); }

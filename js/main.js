@@ -13,12 +13,17 @@ menu.addEventListener('click', (e) => {
   }
 });
 
-// Top bar: transparent over the hero photo, solid once the photo has scrolled away
+// Top bar: transparent over the hero photo, solid once the photo has scrolled away.
+// Pages without a hero photo (research pages) keep it solid.
 const topbar = document.getElementById('topbar');
 const hero = document.querySelector('.hero');
-new IntersectionObserver(([entry]) => {
-  topbar.classList.toggle('solid', !entry.isIntersecting);
-}, { rootMargin: '-64px 0px 0px 0px' }).observe(hero);
+if (hero) {
+  new IntersectionObserver(([entry]) => {
+    topbar.classList.toggle('solid', !entry.isIntersecting);
+  }, { rootMargin: '-64px 0px 0px 0px' }).observe(hero);
+} else {
+  topbar.classList.add('solid');
+}
 
 // Underline the menu item of the section in view
 const links = [...menu.querySelectorAll('a')];
@@ -46,13 +51,13 @@ function applyFilter(filter) {
     });
     group.hidden = !any;
   });
-  count.textContent = '(' + shown + ')';
+  if (count) count.textContent = '(' + shown + ')';
 }
 
 chips.forEach((chip) => chip.addEventListener('click', () => {
   chips.forEach((c) => c.setAttribute('aria-pressed', c === chip));
   applyFilter(chip.dataset.filter);
 }));
-applyFilter('all');
+if (chips.length) applyFilter('all');
 
 document.getElementById('year').textContent = new Date().getFullYear();
